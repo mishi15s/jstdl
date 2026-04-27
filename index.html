@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgb(196, 255, 248);
+    text-align: center;
+}
+h1{
+    color: rgb(255, 0, 144);
+}
+input{
+    padding: 10px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    width: 200px;
+    border: 1px solid grey;
+    border-radius: 5px;
+}
+button{
+    padding: 8px 10px;
+    background-color: rgb(177, 60, 250);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+ul{
+    list-style-type: none;
+    padding: 0;
+}
+li{
+    background-color: azure;
+    margin: 5px auto;
+    padding: 8px;
+    width: 220px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    <input type="text" id="taskbox" placeholder="Write a task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        function addTask(){
+            var input = document.getElementById("taskbox");
+            var task = input.value;
+            
+            if (task==""){
+                alert("Write something!");
+                return;
+            }
+
+            var li = document.createElement("li");
+            li.innerText=task;  
+
+            //Click to mark as done
+            li.onclick= function(){
+                li.style.textDecoration= "line-through";
+            
+            }
+            document.getElementById("list").appendChild(li);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
